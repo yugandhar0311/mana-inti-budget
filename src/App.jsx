@@ -257,11 +257,12 @@ export default function App() {
       </main>
 
       <nav className={`fixed bottom-0 inset-x-0 z-30 border-t ${surface}`}>
-        <div className="max-w-3xl mx-auto grid grid-cols-5 items-center py-1.5 text-[11px] font-semibold">
+        <div className="max-w-3xl mx-auto grid grid-cols-6 items-center py-1.5 text-[10px] font-semibold">
           <button onClick={() => setTab('home')} className={tab === 'home' ? 'text-teal-600' : muted}>{t.home}</button>
           <button onClick={() => setTab('history')} className={tab === 'history' ? 'text-teal-600' : muted}>{t.history}</button>
-          <button onClick={() => openAdd()} className="mx-auto -mt-5 w-12 h-12 rounded-full bg-teal-700 text-white text-2xl font-bold shadow-lg flex items-center justify-center">+</button>
           <button onClick={() => setTab('analytics')} className={tab === 'analytics' ? 'text-teal-600' : muted}>{t.analytics}</button>
+          <button onClick={() => openAdd()} className="mx-auto -mt-5 w-11 h-11 rounded-full bg-teal-700 text-white text-2xl font-bold shadow-lg flex items-center justify-center">+</button>
+          <button onClick={() => setTab('goals')} className={tab === 'goals' ? 'text-teal-600' : muted}>{t.goals}</button>
           <button onClick={() => setTab('settings')} className={tab === 'settings' ? 'text-teal-600' : muted}>{t.settings}</button>
         </div>
       </nav>
