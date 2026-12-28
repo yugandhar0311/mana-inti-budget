@@ -157,15 +157,7 @@ export default function App() {
                 </div>
               ))}
             </div>
-            <div className={`p-4 rounded-2xl border space-y-2 ${surface}`}>
-              <h2 className="font-bold text-sm">{t.recurring}</h2>
-              {(data.recurring || []).map((r) => (
-                <div key={r.id} className="flex justify-between items-center text-sm py-1.5">
-                  <div><p className="font-semibold">{r.title}</p><p className={`text-xs ${muted}`}>{fmtINR(r.amount)} • {r.member}</p></div>
-                  <button onClick={() => addRecurringToMonth(r)} className="px-3 py-1 rounded-lg bg-teal-700 text-white text-xs font-semibold">{t.addMonth}</button>
-                </div>
-              ))}
-            </div>
+            
           </>
         )}
 
@@ -225,6 +217,15 @@ export default function App() {
               );
             })}
           </div>
+      <div className={`p-4 rounded-2xl border space-y-2 ${surface}`}>
+              <h2 className="font-bold text-sm">{t.recurring}</h2>
+              {(data.recurring || []).map((r) => (
+                <div key={r.id} className="flex justify-between items-center text-sm py-1.5">
+                  <div><p className="font-semibold">{r.title}</p><p className={`text-xs ${muted}`}>{fmtINR(r.amount)} • {r.member}</p></div>
+                  <button onClick={() => addRecurringToMonth(r)} className="px-3 py-1 rounded-lg bg-teal-700 text-white text-xs font-semibold">{t.addMonth}</button>
+                </div>
+              ))}
+            </div>
         )}
 
         {tab === 'settings' && (
