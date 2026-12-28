@@ -8,6 +8,7 @@ import {
 } from './firebase';
 
 const STORAGE_KEY = 'mana_inti_budget_v1';
+const LANG_KEY = 'mana_inti_budget_lang_v1';
 
 const DEFAULT_DATA = {
   monthlyBudget: 45000,
@@ -62,7 +63,15 @@ const LABELS = {
 };
 
 export default function App() {
-  const [lang, setLang] = useState('te');
+  const [lang, setLang] = useState(() => {
+  try {
+    const savedLang = localStorage.getItem(LANG_KEY);
+    return savedLang === 'en' || savedLang === 'te' ? savedLang : 'te';
+  } catch {
+    return 'te';
+  }
+});
+  
   const [user, setUser] = useState(null);
   const [syncStatus, setSyncStatus] = useState('local');
   const [data, setData] = useState(() => {
@@ -115,7 +124,12 @@ export default function App() {
     });
     return () => unsub();
   }, [user]);
-
+useEffect(() => {
+  try {
+    localStorage.setItem(LANG_KEY, lang);
+  } catch {}
+}, [lang]);
+  
   const totalSpent = useMemo(
     () => (data.expenses || []).reduce((sum, item) => sum + Number(item.amount || 0), 0),
     [data.expenses]
