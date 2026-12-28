@@ -36,7 +36,7 @@ const SEED = {
     { id: 2, type: 'expense', title: 'Paalu (Milk)', amount: 1500, category: 'Milk', member: 'Amma', mode: 'Cash', date: '2026-12-20', note: 'Monthly' },
     { id: 3, type: 'expense', title: 'Current Bill', amount: 1850, category: 'Bills', member: 'Nanna', mode: 'UPI', date: '2026-12-18', note: '' },
     { id: 4, type: 'income', title: 'Salary', amount: 65000, category: 'Bills', member: 'Nanna', mode: 'Bank Transfer', date: '2026-12-01', note: 'Monthly' },
-    { id: 5, type: 'expense', title: 'Supermarket', amount: 3600, category: 'Groceries', member: 'Nenu', mode: 'Card', date: '2026-11-22', note: '' },
+    { id: 5, type: 'expense', title: 'Supermarket', amount: 3600, category: 'Groceries', member: 'Nenu', mode: 'Debit Card', date: '2026-11-22', note: '' },
   ],
   recurring: [
     { id: 11, title: 'Inti Rent', amount: 12000, category: 'Rent', member: 'Nanna', mode: 'Bank Transfer' },
@@ -68,6 +68,17 @@ const T = {
     login: 'Gmail Login', logout: 'Logout',
   },
 };
+
+function TrashIcon() {
+  return (
+    <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+      <path d="M3 6h18" />
+      <path d="M8 6V4h8v2" />
+      <path d="M19 6l-1 14H6L5 6" />
+      <path d="M10 11v6M14 11v6" />
+    </svg>
+  );
+}
 export default function App() {
   const [lang, setLang] = useState(() => localStorage.getItem(LANG_KEY) || 'te');
   const [dark, setDark] = useState(() => localStorage.getItem(THEME_KEY) === 'dark');
@@ -157,7 +168,6 @@ export default function App() {
                 </div>
               ))}
             </div>
-            
           </>
         )}
 
@@ -171,10 +181,10 @@ export default function App() {
               {filteredTx.map((x) => (
                 <div key={x.id} className="py-3 flex justify-between items-center gap-2">
                   <div><p className="font-bold text-sm">{x.title}</p><p className={`text-xs ${muted}`}>{x.date} • {x.category} • {x.member} • {x.mode}</p></div>
-                  <div className="flex items-center gap-2.5">
+                  <div className="flex items-center gap-2">
                     <b className={x.type === 'income' ? 'text-emerald-500' : 'text-rose-500'}>{x.type === 'income' ? '+' : '-'}{fmtINR(x.amount)}</b>
                     <button onClick={() => openAdd(x)} className="text-xs text-teal-600 font-semibold">Edit</button>
-                    <button onClick={() => deleteTx(x.id)} className="text-xs text-rose-500">✕</button>
+                    <button type="button" onClick={() => deleteTx(x.id)} aria-label="Delete" className="p-1.5 rounded-lg text-rose-500 hover:bg-rose-500/10"><TrashIcon /></button>
                   </div>
                 </div>
               ))}
@@ -204,20 +214,21 @@ export default function App() {
         )}
 
         {tab === 'goals' && (
-          <div className={`p-4 rounded-2xl border space-y-3 ${surface}`}>
-            <h2 className="font-bold text-sm">{t.goals}</h2>
-            {(data.goals || []).map((g) => {
-              const p = g.target > 0 ? Math.min(100, Math.round((g.saved / g.target) * 100)) : 0;
-              return (
-                <div key={g.id} className="p-3 rounded-xl border border-slate-200/20 space-y-1.5">
-                  <div className="flex justify-between text-sm font-bold"><span>{g.name}</span><span>{p}%</span></div>
-                  <p className={`text-xs ${muted}`}>{fmtINR(g.saved)} / {fmtINR(g.target)}</p>
-                  <div className={`h-2 rounded-full overflow-hidden ${dark ? 'bg-slate-800' : 'bg-slate-200'}`}><div className="h-full bg-emerald-500" style={{ width: `${p}%` }} /></div>
-                </div>
-              );
-            })}
-          </div>
-      <div className={`p-4 rounded-2xl border space-y-2 ${surface}`}>
+          <div className="space-y-4">
+            <div className={`p-4 rounded-2xl border space-y-3 ${surface}`}>
+              <h2 className="font-bold text-sm">{t.goals}</h2>
+              {(data.goals || []).map((g) => {
+                const p = g.target > 0 ? Math.min(100, Math.round((g.saved / g.target) * 100)) : 0;
+                return (
+                  <div key={g.id} className="p-3 rounded-xl border border-slate-200/20 space-y-1.5">
+                    <div className="flex justify-between text-sm font-bold"><span>{g.name}</span><span>{p}%</span></div>
+                    <p className={`text-xs ${muted}`}>{fmtINR(g.saved)} / {fmtINR(g.target)}</p>
+                    <div className={`h-2 rounded-full overflow-hidden ${dark ? 'bg-slate-800' : 'bg-slate-200'}`}><div className="h-full bg-emerald-500" style={{ width: `${p}%` }} /></div>
+                  </div>
+                );
+              })}
+            </div>
+            <div className={`p-4 rounded-2xl border space-y-2 ${surface}`}>
               <h2 className="font-bold text-sm">{t.recurring}</h2>
               {(data.recurring || []).map((r) => (
                 <div key={r.id} className="flex justify-between items-center text-sm py-1.5">
@@ -226,6 +237,7 @@ export default function App() {
                 </div>
               ))}
             </div>
+          </div>
         )}
 
         {tab === 'settings' && (
